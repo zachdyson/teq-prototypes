@@ -43,6 +43,16 @@ h2{font-size:24px;line-height:1.2;font-weight:700;margin:0 0 6px}
 .tasks li{counter-increment:t;background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 18px 18px 56px;position:relative;font-weight:600;font-size:15px}
 .tasks li::before{content:counter(t);position:absolute;left:18px;top:16px;width:26px;height:26px;border-radius:50%;background:var(--ink);color:#fff;font-size:13px;display:grid;place-items:center}
 .tasks li span{display:block;font-weight:400;color:var(--muted);font-size:13px;margin-top:4px}
+.flows{display:grid;gap:12px;margin:0;padding:0;list-style:none}
+.flow{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 24px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr) auto;gap:24px;align-items:center}
+.flow h3{font-size:18px;line-height:1.25;margin:2px 0 6px;font-weight:700}
+.flow p{margin:0;color:var(--muted);font-size:14px}
+.steps{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0;padding:0;list-style:none;font-size:13px;font-weight:600}
+.steps li{display:flex;align-items:center;gap:6px}
+.steps li span{background:var(--bg);border-radius:999px;padding:6px 12px}
+.steps li+li::before{content:"\2192";color:var(--muted);font-weight:400}
+.flow .btns{padding-top:0;margin-top:0;flex-wrap:nowrap}
+@media (max-width:900px){.flow{grid-template-columns:1fr;gap:14px}}
 .how{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
 .how div{border-top:2px solid var(--ink);padding-top:12px;font-size:14px;color:var(--muted)}
 .how strong{display:block;color:var(--ink);font-size:15px;margin-bottom:4px}
@@ -118,6 +128,39 @@ footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-si
         <div class="btns"><a class="btn" href="option-c/desktop/">Desktop</a><a class="btn alt" href="option-c/mobile/">Mobile</a></div>
       </article>
     </div>
+  </section>
+
+
+  <section class="sec" aria-labelledby="flows">
+    <h2 id="flows">Flows</h2>
+    <p class="lede">The five key journeys the wireframes support, drawn from the 20 November journeys session, analytics and the 2023 research. Each one starts where that person would land, in the Concept C wireframes. The operator site is the last step outside queensland.com, so the prototype ends at the button that goes there.</p>
+    <ol class="flows">
+      <li class="flow">
+        <div><span class="tag">Flow 1</span><h3>Inspire: brand campaign arrival</h3><p>Saw TV or outdoor and typed queensland.com. Over 55% of homepage visits are direct.</p></div>
+        <ol class="steps" aria-label="Steps"><li><span>Home</span></li><li><span>Destination</span></li><li><span>Things to do guide</span></li><li><span>Where to stay</span></li><li><span>Operator site</span></li></ol>
+        <div class="btns"><a class="btn" href="concept-c/desktop/#home">Desktop</a><a class="btn alt" href="concept-c/mobile/#home">Mobile</a></div>
+      </li>
+      <li class="flow">
+        <div><span class="tag">Flow 2</span><h3>AI-referred arrival</h3><p>Comes from ChatGPT, Gemini or Google AI and lands three or four pages deep, not on the homepage.</p></div>
+        <ol class="steps" aria-label="Steps"><li><span>Article</span></li><li><span>Breadcrumbs and related</span></li><li><span>Destination</span></li><li><span>Where to stay</span></li><li><span>Operator site</span></li></ol>
+        <div class="btns"><a class="btn" href="concept-c/desktop/#article">Desktop</a><a class="btn alt" href="concept-c/mobile/#article">Mobile</a></div>
+      </li>
+      <li class="flow">
+        <div><span class="tag">Flow 3</span><h3>Deal browser: always-on paid</h3><p>Paid search and social now drive 50 to 60% of traffic. Users scan everything.</p></div>
+        <ol class="steps" aria-label="Steps"><li><span>Campaign landing</span></li><li><span>Deals listing</span></li><li><span>Deal</span></li><li><span>Operator site</span></li></ol>
+        <div class="btns"><a class="btn" href="concept-c/desktop/#campaign">Desktop</a><a class="btn alt" href="concept-c/mobile/#campaign">Mobile</a></div>
+      </li>
+      <li class="flow">
+        <div><span class="tag">Flow 4</span><h3>Events and longer stays</h3><p>Finding events by date failed for 8 of 10 people in 2023 testing. Cross-sell to extend the stay.</p></div>
+        <ol class="steps" aria-label="Steps"><li><span>What’s on</span></li><li><span>Events listing</span></li><li><span>Event detail</span></li><li><span>Nearby stays and things to do</span></li><li><span>Where to stay</span></li></ol>
+        <div class="btns"><a class="btn" href="concept-c/desktop/#events">Desktop</a><a class="btn alt" href="concept-c/mobile/#events">Mobile</a></div>
+      </li>
+      <li class="flow">
+        <div><span class="tag">Flow 5</span><h3>Industry or trade user</h3><p>A clean journey today and well cited by AI. Pain points: PDFs, no breadcrumbs, a hidden toggle.</p></div>
+        <ol class="steps" aria-label="Steps"><li><span>Corporate home</span></li><li><span>Research and insights</span></li><li><span>Report as a web page</span></li><li><span>Related news</span></li></ol>
+        <div class="btns"><a class="btn" href="concept-c/desktop/#corp">Desktop</a><a class="btn alt" href="concept-c/mobile/#corp">Mobile</a></div>
+      </li>
+    </ol>
   </section>
 
   <section class="sec" aria-labelledby="tasks">
