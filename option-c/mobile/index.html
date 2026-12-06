@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TEQ nav Option C: search and preview, mobile</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap">
+<style>
+/* VOICE: a neutral test harness, the wireframe is the only thing that matters
+   IDEA: a phone on a desk with the screen index beside it
+   PICTURE: the clickable 390 wide phone, full height on a phone
+   COLOUR and TYPE: greys to match the wireframes, one blue for clickable areas; Montserrat
+   LAYOUT: index panel left, phone centred; on phones the phone is the page */
+:root{color-scheme:light;--bg:#e6e6e4;--panel:#fff;--ink:#141414;--muted:#5c5c5c;--line:#d4d4d2;--hot:rgba(31,102,229,.22);--hotline:#1f66e5}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Montserrat,system-ui,sans-serif;overflow:hidden}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.app{display:grid;grid-template-columns:300px minmax(0,1fr);height:100%}
+.panel{background:var(--panel);border-right:1px solid var(--line);padding:24px 20px;overflow-y:auto}
+.panel h1{font-size:20px;line-height:1.2;margin:0 0 6px}
+.panel p{margin:0 0 14px;color:var(--muted);font-size:13px}
+.grp{font-size:12px;font-weight:600;color:var(--muted);margin:18px 0 6px}
+.list{list-style:none;margin:0;padding:0}
+.list a{display:block;padding:9px 12px;border-radius:8px;color:var(--ink);text-decoration:none;font-size:14px}
+.list a:hover{background:#f1f1ef}
+.list a[aria-current=page]{background:var(--ink);color:#fff;font-weight:600}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 4px}
+.btn{font:600 13px Montserrat,system-ui,sans-serif;min-height:40px;padding:8px 14px;border-radius:999px;border:1.5px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer}
+.btn[aria-pressed=true]{background:var(--ink);color:#fff}
+.btn:focus-visible,.list a:focus-visible,.hs:focus-visible{outline:3px solid var(--hotline);outline-offset:2px}
+.stage{display:grid;place-items:center;padding:20px;overflow:hidden}
+.phone{position:relative;width:390px;height:min(844px,calc(100dvh - 40px));background:#fff;border-radius:36px;overflow:hidden;box-shadow:0 0 0 10px #141414,0 20px 60px rgba(0,0,0,.25)}
+.scr{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}
+.scr::-webkit-scrollbar{display:none}
+.page{position:relative;width:100%}
+.page img,.fixtop img,.fixbot img{display:block;width:100%;height:auto;user-select:none;-webkit-user-drag:none}
+.fixtop{position:absolute;left:0;right:0;top:0;z-index:2}
+.fixbot{position:absolute;z-index:2;border-radius:999px;overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.hs{position:absolute;display:block;border-radius:6px;z-index:1;-webkit-tap-highlight-color:transparent}
+.show .hs,.flash .hs{background:var(--hot);box-shadow:inset 0 0 0 2px var(--hotline)}
+.fab{display:none}
+.hubm{display:none}
+.sheet-x{display:none}
+@media (max-width:720px){
+  .app{display:block}
+  .stage{padding:0;height:100%}
+  .phone{width:100vw;height:100dvh;border-radius:0;box-shadow:none}
+  .panel{position:fixed;inset:auto 0 0 0;max-height:80dvh;z-index:10;border-radius:20px 20px 0 0;border:0;box-shadow:0 -10px 40px rgba(0,0,0,.3);transform:translateY(105%);transition:transform .2s}
+  .panel.open{transform:none}
+  .sheet-x{display:inline-flex;float:right}
+  .hubm{display:inline-flex;align-items:center;position:fixed;left:12px;bottom:16px;z-index:5;font:600 13px Montserrat,system-ui,sans-serif;min-height:40px;padding:8px 14px;border-radius:999px;background:rgba(20,20,20,.85);color:#fff;text-decoration:none}
+  .fab{display:inline-flex;align-items:center;position:fixed;right:12px;z-index:5;font:600 13px Montserrat,system-ui,sans-serif;min-height:40px;padding:8px 14px;border-radius:999px;border:0;background:rgba(20,20,20,.85);color:#fff}
+}
+</style>
+<div class="app">
+  <aside class="panel" id="panel" aria-label="Prototype screens">
+    <button class="btn sheet-x" id="closeSheet" type="button">Close</button>
+    <p><a href="../../">Back to all prototypes</a></p>
+    <h1>TEQ navigation, Option C: search and preview</h1>
+    <p><strong>Mobile.</strong> Every panel opens with a search bar that also takes questions for Bunji, with suggested searches. Places to go and Things to do preview the selected item before you click through. On mobile, search and suggestions sit at the top of the menu.</p>
+    <p>Click-through prototype for testing layout, IA and structure. Greyscale wireframes; text in [brackets] is placeholder content.</p>
+    <p>Tap anything that looks clickable. Tap an empty area to flash what is clickable on that screen.</p>
+    <div class="row">
+      <button class="btn" id="toggle" type="button" aria-pressed="false">Show clickable areas</button>
+      <button class="btn" id="restart" type="button">Restart</button>
+    </div>
+    <nav id="nav"></nav>
+    <p style="margin-top:18px">The menu is tiered: tier 1 lists the five sections, tier 2 shows each section's groups and featured cards, and long lists (experiences, events by region, holiday deals) open a tier 3 list. All 11 regions are always listed in full under Places to go. Back returns one level; the cross returns to the homepage.</p>
+    <p>Only one example of each template exists, so some links land on the closest built page: every region opens Brisbane, every experience or destination type opens the Beaches category, and every deal opens the holiday deals campaign. Buttons with nothing built behind them (load more, filters) do nothing.</p>
+    <p><a href="../desktop/">Open the desktop prototype</a></p>
+  </aside>
+  <main class="stage">
+    <div class="phone" id="phone">
+      <div class="scr" id="scr"><div class="page" id="page"></div></div>
+      <div class="fixtop" id="fixtop"></div>
+      <div class="fixbot" id="fixbot" hidden></div>
+    </div>
+  </main>
+</div>
+<a class="hubm" href="../../">All prototypes</a>
+<button class="fab" id="fab" type="button" aria-controls="panel">Screens</button>
+<script>
+{
+const GROUPS = [
+  ['Consumer pages', ['home', 'dest', 'category', 'article', 'itinerary', 'events', 'campaign', 'awareness', 'results', 'mapview', 'regionmap']],
+  ['ATDW products', ['tour', 'accommodation', 'event', 'journey', 'attraction']],
+  ['Menu: tier 1', ['o-menu']],
+  ['Menu: tier 2', ['o-places', 'o-things', 'o-whatson', 'o-plan', 'o-deals']],
+  ['Menu: tier 3', ['m-experiences', 'm-events', 'm-holidaydeals']],
+  ['Overlays', ['search', 'popup']],
+  ['Corporate site (teq.queensland.com)', ['corp', 'resources', 'trade', 'news', 'corpevent', 'corpsearch', 'corpmenu']]
+];
+const HDR_H = { over: 64, solid: 64, corp: 105 };
+const $ = id => document.getElementById(id);
+const phone = $('phone'), scr = $('scr'), page = $('page'), fixtop = $('fixtop'), fixbot = $('fixbot'), nav = $('nav'), panel = $('panel'), fab = $('fab');
+let D = {}, cur = null, s = 1, depth = 0;
+
+const px = v => (v * s) + 'px';
+function spot(h, key) {
+  const a = document.createElement('a');
+  a.className = 'hs';
+  a.style.cssText = `left:${px(h.x)};top:${px(h.y)};width:${px(h.w)};height:${px(h.h)}`;
+  if (h.go) { a.href = '#' + h.go; a.setAttribute('aria-label', 'Go to ' + D[h.go].title); }
+  else if (h.back) { a.href = '#'; a.setAttribute('aria-label', 'Close'); a.addEventListener('click', e => { e.preventDefault(); goBack(); }); }
+  else if (h.scroll !== undefined) { a.href = '#'; a.setAttribute('aria-label', 'Jump to section'); a.addEventListener('click', e => { e.preventDefault(); const hh = D[key].hdr ? HDR_H[D[key].hdr] : 0; scr.scrollTo({ top: Math.max(0, (h.scroll - hh) * s), behavior: 'auto' }); }); }
+  if (h.go) a.addEventListener('click', () => { depth++; });
+  return a;
+}
+function goBack() { if (depth > 0) { depth--; history.back(); } else location.hash = 'home'; }
+
+function render(key, keepScroll) {
+  const d = D[key]; if (!d) return;
+  s = phone.clientWidth / 390;
+  page.innerHTML = ''; fixtop.innerHTML = '';
+  const img = new Image(); img.src = (d.src || 'img/') + key + '.png'; img.alt = d.title + ' wireframe'; img.width = 390; img.height = d.h;
+  page.style.height = px(d.h); page.appendChild(img);
+  for (const h of d.hs) if (!h.fix) page.appendChild(spot(h, key));
+  if (d.hdr) {
+    const hi = new Image(); hi.src = 'img/header-' + d.hdr + '.png'; hi.alt = ''; fixtop.appendChild(hi);
+    for (const h of d.hs) if (h.fix === 'top') fixtop.appendChild(spot(h, key));
+  }
+  if (d.bar) {
+    fixbot.hidden = false; fixbot.innerHTML = '';
+    const bi = new Image(); bi.src = '../../shared/m/bar-' + d.bar + '-pill.png'; bi.alt = 'Booking bar'; fixbot.appendChild(bi);
+    fixbot.style.cssText = `left:${px(12)};bottom:${px(12)};width:${px(366)}`;
+  } else fixbot.hidden = true;
+  fab.style.bottom = d.bar ? (88 * s + 12) + 'px' : '16px'; document.querySelector('.hubm').style.bottom = fab.style.bottom;
+  if (!keepScroll) scr.scrollTop = 0;
+  cur = key;
+  document.title = d.title + ' | TEQ nav option C, mobile';
+  for (const a of nav.querySelectorAll('a')) { if (a.dataset.k === key) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); }
+}
+
+function route() { const k = (location.hash || '').slice(1); render(D[k] ? k : 'home'); panel.classList.remove('open'); }
+
+function flash() { phone.classList.add('flash'); setTimeout(() => phone.classList.remove('flash'), 500); }
+scr.addEventListener('click', e => { if (!e.target.closest('.hs')) flash(); });
+$('toggle').addEventListener('click', e => { const on = phone.classList.toggle('show'); e.currentTarget.setAttribute('aria-pressed', on); e.currentTarget.textContent = on ? 'Hide clickable areas' : 'Show clickable areas'; });
+$('restart').addEventListener('click', () => { depth = 0; if (location.hash === '#home') render('home'); else location.hash = 'home'; });
+fab.addEventListener('click', () => panel.classList.add('open'));
+$('closeSheet').addEventListener('click', () => panel.classList.remove('open'));
+addEventListener('hashchange', route);
+let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { if (cur) { const y = scr.scrollTop / s; render(cur, true); scr.scrollTop = y * s; } }, 120); });
+
+fetch('data.json').then(r => r.json()).then(data => {
+  D = data;
+  nav.innerHTML = GROUPS.map(([g, keys]) => `<div class="grp">${g}</div><ul class="list">${keys.map(k => `<li><a href="#${k}" data-k="${k}">${D[k].title.replace(/&/g, '&amp;').replace(/</g, '&lt;')}</a></li>`).join('')}</ul>`).join('');
+  route();
+  const idle = window.requestIdleCallback || (f => setTimeout(f, 1500));
+  idle(() => { for (const k of Object.keys(D)) { const i = new Image(); i.src = (D[k].src || 'img/') + k + '.png'; } });
+}).catch(() => { page.textContent = 'The prototype data could not load. Refresh the page to try again.'; });
+}
+</script>
+</body>
+</html>
